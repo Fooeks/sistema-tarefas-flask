@@ -1,0 +1,15 @@
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <h2>Editar Tarefa</h2>
+
+    <form method="POST">
+        <input type="text" name="titulo" value="{{ tarefa[1] }}" required>
+        <textarea name="descricao">{{ tarefa[2] }}</textarea>
+        <button type="submit">Salvar</button>
+    </form>
+
+    <br>
+    <a href="/dashboard">Voltar</a>
+</div>

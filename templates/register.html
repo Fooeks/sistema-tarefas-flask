@@ -1,0 +1,17 @@
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <h2>Cadastro</h2>
+
+    <form method="POST">
+        <input type="text" name="username" placeholder="Usuário" required>
+        <input type="password" name="password" placeholder="Senha" required>
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <br>
+    <a href="/login">Já tenho conta</a>
+</div>
+
+

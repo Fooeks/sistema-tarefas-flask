@@ -1,0 +1,30 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <h2>Dashboard</h2>
+    <p>Bem-vindo, {{ usuario }}!</p>
+
+    <h3>Nova Tarefa</h3>
+    <form method="POST" action="/add">
+        <input type="text" name="titulo" placeholder="Título" required>
+        <textarea name="descricao" placeholder="Descrição"></textarea>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <h3>Suas Tarefas</h3>
+
+    <ul>
+        {% for tarefa in tarefas %}
+            <li>
+                <strong>{{ tarefa[1] }}</strong><br>
+                {{ tarefa[2] }}<br><br>
+
+                <a href="/edit/{{ tarefa[0] }}">Editar</a>
+                <a href="/delete/{{ tarefa[0] }}">Excluir</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <br>
+    <a href="/logout">Sair</a>
+</div>
